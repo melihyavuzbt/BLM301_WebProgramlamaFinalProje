@@ -1,0 +1,262 @@
+header {
+  display: flex; /* Headerda logo menü yan yana */                   
+  flex-wrap: wrap;  /* sığmazsa butonlar aşağıya geçeecek */
+  justify-content: space-between; /* logo sol menü sağ */
+  align-items: center; /* dikeyde ortala */
+  padding: 0 3%; /* üst alt sıfıra sıfır, sağ sol konteynırın %3 ü kadar daralacak */
+  border-bottom: 3px solid #cfe3ee; /* menünün alt tarafındaki 3px lik çizgiyi oluşturdum */
+}
+
+header img { 
+  width: 7.5em; /* yazı boyuna göre büyür */
+  
+}
+
+nav ul {
+  list-style-type: none;            /* noktaları kaldırır */
+  margin: 0;
+  padding: 0;
+}
+
+nav li {
+  display: inline-block;            /* menüyü yan yana dizer */
+}
+
+nav a {
+  display: inline-block;
+  padding: 0.6em 0.9em;
+  color: #ffa9f5;
+  font-weight: bold;
+  text-decoration: none;            /* alt çizgiyi kaldırır */
+  border-radius: 5px;
+  transition: 0.4s;                 /* renk yavaşça değişir */
+}
+
+nav a:hover {                       /* fareyle üzerine gelince */
+  background-color: #ffa9f5;        /* pembe */
+  color: white;
+}
+
+@media (max-width: 576px) { /* ekran genişliği 576px ve altında geçerli olacak. flexbox slaytında belirtilen şekilde */
+  header {
+    flex-direction: column;         /* yan yana yerine header ögeleri (logo, menü butonları) alt alta sıralanacak.*/
+  }
+
+  nav {
+    text-align: center;
+  }
+
+  nav a {
+    padding: 0.6rem 0.25rem;          /* yazılar yaklaşır, menü tek satıra sığar */
+  }
+}
+
+.arkaplan {
+  height: 40vh;                     /* ekranın her seferinde % 40 ını kaplayacak şekilde */
+  background-image: url("../images/ana-gorsel.png");
+  background-size: cover;           /* fotoğraf alanı kaplar */
+  background-position: center;
+  display: flex;
+  justify-content: end;             /* yazıyı sağa koyup */
+  align-items: flex-end;            /* yatay satır da en alta yerleştirmek */
+  padding: 3%;
+}
+
+.arkaplan h1 {
+  max-width: 100%;
+  color: white;
+  font-size: 1.5rem;
+  /*opacity: 30%;*/                
+  background-color: rgba(0, 0, 0, 0.3);  
+  padding: 1% 2%;
+  border-radius: 5px;
+}
+
+
+main { /* genel içerik */
+  min-height: 40vh;             
+}
+
+main h2 {
+  color: #ffa9f5;
+  margin-bottom: 20px; /* alt boşluk (başlık ile metin arası boşluk) */
+}
+
+main h2 i {
+  margin-right: 10px; /* sağ boşluk, ikon ile başlık arası boşluk */
+}
+
+main p {
+  text-align: justify; /* metni iki tarafa dayama, gereksiz boşlukları önlemek için */
+}
+
+
+.urun-kart {
+  width: 100%;    
+  border-radius: 5px;
+}
+
+.urun-kart img {
+  border-radius: 5px;
+}
+
+.urun-kart h3 {
+  font-size: 1.2em;
+}
+
+.urun-kart p {
+  flex-grow: 1; /* kalan tüm boşluğu doldurur, böylece buton direkt yapışmadan aşağıda kalır */
+}
+
+.sayfa-baslik { /* yeşil başlık */
+  background-color: #91a68a;
+  text-align: center;
+  padding: 10px;
+}
+
+.sayfa-baslik h2 {
+  color: white;
+  margin: 0;
+  font-size: 1.7rem;
+}
+
+
+.hakkimizda-gorsel, .detay-gorsel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;            /* fotoğraf taşan kısmı kırpılır, bükülmez */
+  border-radius: 5px;
+}
+
+
+.hakkimizda-yazi h3 {
+  font-size: 1.2em;
+  color: #1f3a5f;
+}
+
+.belge-listesi {
+  list-style-type: none; /* maddeleri gizlemek için kullandım */
+  margin: 0;
+  padding: 0;
+}
+
+.belge-listesi li {
+  margin-bottom: 10px;
+}
+
+.belge-listesi a {
+  color: #1f3a5f;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.belge-listesi a:hover {
+  background-color: #ffa9f5;
+  color: white;
+}
+
+/* İletişim */
+label {
+  display: block;  /* yazı kutunun üstünde duracak */
+  margin-bottom: 5px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #c4c3c3;    
+  border-radius: 5px;
+}
+
+input:focus,
+textarea:focus { /* Tıklayınca renk değişecek */               
+  background-color: #eef3f8;   
+}
+
+.iletisim-bilgi {
+  flex-grow: 1;                
+  list-style-type: none;
+  margin: 0;
+  border-radius: 5px;
+}
+
+.iletisim-bilgi li {
+  margin-bottom: 15px;
+  overflow-wrap: anywhere;      /* uzayınca kutudan taşmaz */
+}
+
+.iletisim-bilgi i, .iletisim-bilgi a {
+  color: #1f3a5f;
+}
+
+.harita {
+  width: 100%;
+  border-radius: 5px;
+}
+
+
+.cerceve { /* ürün detay çerçeve */
+  padding: 20px 10px;           
+  margin: 0 0 30px 0;           /* alttaki tabloyla aradaki mesafe */
+  border: 1px solid #cfe3ee;
+  border-top: 4px solid #39639e;  
+  border-radius: 5px;
+}
+
+#urun-detay h2,
+#urun-olculer h2 {
+  font-size: 1.5em;
+}
+
+#urun-detay p {
+  text-align: left;
+}
+
+#urun-detay li {
+  margin-bottom: 10px;
+}
+
+/* ---------- Ölçü tablosu ---------- */
+table, tr, td, th {
+  border: 1px solid #cfe3ee;
+  border-collapse: collapse;    /* çizgileri birleştirir */
+}
+
+table {
+  width: 100%;
+  text-align: center;
+}
+
+th, td {
+  padding: 10px;
+}
+
+thead tr {                      
+  background-color: #ffa9f5;
+  color: white;
+}
+
+
+.btn-detay { /* detay ve gönder butonları ikisinde de kullandım */
+  background-color: #ffa9f5;    
+  color: white;
+}
+
+.btn-detay:hover {              
+  background-color: #91a68a;    
+  color: white;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;                  /* sığmazsa alt alta geçer */
+  justify-content: space-between;   /* iletişim solda, copyright sağda */
+  padding: 10px 3%;
+  background-color: #91a68a;
+  color: white;
+}
+
+footer p {
+  margin: 0;
+}
